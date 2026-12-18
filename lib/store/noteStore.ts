@@ -15,6 +15,6 @@ export const useNoteStore = create<NoteDraftState>()(
       setDraft: (draft) => set({ draft }),
       clearDraft: () => set({ draft: initialDraft }),
     }),
-    { name: "notehub-create-draft", skipHydration: true },
+    { name: "notehub-create-draft" },
   ),
 );
