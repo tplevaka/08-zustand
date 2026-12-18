@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "../../../lib/metadata";
 import {
   QueryClient,
   HydrationBoundary,
@@ -32,19 +31,27 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const path = "/notes/" + encodeURIComponent(id);
+  const url = "https://08-zustand-pied-six.vercel.app/notes/" + encodeURIComponent(id);
+  let title = "Note details | NoteHub";
+  let description = "Read a note in NoteHub.";
   try {
     const note = await fetchNoteById(id);
-    return pageMetadata(
-      note.title + " | NoteHub",
-      note.content.trim().slice(0, 150) || "Read a note in NoteHub.",
-      path,
-    );
+    title = note.title + " | NoteHub";
+    description = note.content.trim().slice(0, 150) || description;
   } catch {
-    return pageMetadata(
-      "Note details | NoteHub",
-      "Read a note in NoteHub.",
-      path,
-    );
+    // Keep fallback metadata if the note is unavailable.
   }
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      images: [
+        { url: "https://08-zustand-pied-six.vercel.app/notehub.svg", width: 1200, height: 630, alt: "NoteHub" },
+      ],
+    },
+  };
 }
