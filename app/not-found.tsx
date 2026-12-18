@@ -1,9 +1,15 @@
-import { pageMetadata } from "../lib/metadata";
-export const metadata = pageMetadata(
-  "Page not found | NoteHub",
-  "The requested NoteHub page does not exist.",
-  "/404",
-);
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Page not found | NoteHub",
+  description: "The requested NoteHub page does not exist.",
+  alternates: { canonical: "/404" },
+  openGraph: {
+    title: "Page not found | NoteHub",
+    description: "The requested NoteHub page does not exist.",
+    url: "/404",
+    images: [{ url: "/notehub.svg", width: 1200, height: 630, alt: "NoteHub" }],
+  },
+};
 import css from "./page.module.css";
 export default function NotFound() {
   return (
