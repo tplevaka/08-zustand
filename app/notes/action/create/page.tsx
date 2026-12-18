@@ -4,12 +4,12 @@ import css from "./CreateNote.module.css";
 export const metadata: Metadata = {
   title: "Create note | NoteHub",
   description: "Create and save a new note.",
-  alternates: { canonical: "/notes/action/create" },
+  alternates: { canonical: "https://08-zustand-pied-six.vercel.app/notes/action/create" },
   openGraph: {
     title: "Create note | NoteHub",
     description: "Create and save a new note.",
-    url: "/notes/action/create",
-    images: [{ url: "/notehub.svg", width: 1200, height: 630, alt: "NoteHub" }],
+    url: "https://08-zustand-pied-six.vercel.app/notes/action/create",
+    images: [{ url: "https://08-zustand-pied-six.vercel.app/notehub.svg", width: 1200, height: 630, alt: "NoteHub" }],
   },
 };
 export default function CreateNote() {
