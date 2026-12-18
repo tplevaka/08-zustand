@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
-import { deleteNote, fetchNotes } from "../../../../lib/api";
+import { fetchNotes } from "../../../../lib/api";
 import SearchBox from "../../../../components/SearchBox/SearchBox";
 import NoteList from "../../../../components/NoteList/NoteList";
 import Pagination from "../../../../components/Pagination/Pagination";
@@ -14,7 +14,7 @@ export default function NotesClient({ tag }: { tag?: NoteTag }) {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const cache = useQueryClient();
+
   const searchNotes = useDebouncedCallback((value: string) => {
     setPage(1);
     setSearch(value.trim());
@@ -24,10 +24,7 @@ export default function NotesClient({ tag }: { tag?: NoteTag }) {
     queryFn: ({ signal }) =>
       fetchNotes({ page, perPage: 12, search, tag }, signal),
   });
-  const deletion = useMutation({
-    mutationFn: deleteNote,
-    onSuccess: () => cache.invalidateQueries({ queryKey: ["notes"] }),
-  });
+
   const pageCount = query.data?.totalPages;
   useEffect(() => {
     if (pageCount !== undefined && page > Math.max(1, pageCount))
@@ -63,13 +60,8 @@ export default function NotesClient({ tag }: { tag?: NoteTag }) {
           <button onClick={() => void query.refetch()}>Retry</button>
         </p>
       )}
-      {deletion.isError && <p role="alert">Unable to delete the note.</p>}
       {query.data?.notes.length ? (
-        <NoteList
-          notes={query.data.notes}
-          onDelete={(id) => deletion.mutate(id)}
-          deletingId={deletion.isPending ? deletion.variables : undefined}
-        />
+        <NoteList notes={query.data.notes} />
       ) : (
         query.isSuccess && <p>No notes found.</p>
       )}
