@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "../../../../lib/metadata";
 import {
   dehydrate,
   HydrationBoundary,
@@ -43,9 +42,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const tag = slug[0];
   const name = tag === "all" ? "All notes" : tag;
-  return pageMetadata(
-    name + " | NoteHub",
-    "Browse " + name + " in NoteHub.",
-    "/notes/filter/" + encodeURIComponent(tag),
-  );
+  const title = name + " | NoteHub";
+  const description = "Browse " + name + " in NoteHub.";
+  const url = "https://08-zustand-pied-six.vercel.app/notes/filter/" + encodeURIComponent(tag);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      images: [
+        { url: "https://08-zustand-pied-six.vercel.app/notehub.svg", width: 1200, height: 630, alt: "NoteHub" },
+      ],
+    },
+  };
 }
