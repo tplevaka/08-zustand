@@ -11,11 +11,14 @@ export default function NoteForm() {
   const router = useRouter();
   const cache = useQueryClient();
   const { draft, setDraft, clearDraft } = useNoteStore();
+  const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
-    void useNoteStore.persist.rehydrate();
+    setReady(true);
   }, []);
   const mutation = useMutation({ mutationFn: createNote });
+
+  if (!ready) return <p role="status">Loading draft…</p>;
 
   function update(
     event: ChangeEvent<
