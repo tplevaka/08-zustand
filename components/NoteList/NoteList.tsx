@@ -1,17 +1,21 @@
+"use client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { deleteNote } from "../../lib/api";
 import Link from "next/link";
 import type { Note } from "../../types/note";
 import css from "./NoteList.module.css";
 interface NoteListProps {
   notes: Note[];
-  onDelete: (id: string) => void;
-  deletingId?: string;
 }
-export default function NoteList({
-  notes,
-  onDelete,
-  deletingId,
-}: NoteListProps) {
+export default function NoteList({ notes }: NoteListProps) {
+  const cache = useQueryClient();
+  const deletion = useMutation({
+    mutationFn: deleteNote,
+    onSuccess: () => cache.invalidateQueries({ queryKey: ["notes"] }),
+  });
   return (
+    <>
+    {deletion.isError && <p role="alert">Unable to delete the note.</p>}
     <ul className={css.list}>
       {notes.map((note) => (
         <li key={note.id} className={css.listItem}>
@@ -25,8 +29,8 @@ export default function NoteList({
             <button
               className={css.button}
               type="button"
-              disabled={deletingId === note.id}
-              onClick={() => onDelete(note.id)}
+              disabled={deletion.isPending && deletion.variables === note.id}
+              onClick={() => deletion.mutate(note.id)}
             >
               Delete
             </button>
@@ -34,5 +38,6 @@ export default function NoteList({
         </li>
       ))}
     </ul>
+    </>
   );
 }
