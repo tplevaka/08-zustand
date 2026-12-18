@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { pageMetadata } from "../../../lib/metadata";
 import {
   QueryClient,
@@ -29,7 +30,7 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
-}) {
+}): Promise<Metadata> {
   const { id } = await params;
   const path = "/notes/" + encodeURIComponent(id);
   try {
